@@ -3,9 +3,11 @@
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_drsw1"]
 sky_top_color = Color(0.105882354, 0.16470589, 0.2901961, 1)
 sky_horizon_color = Color(0.9098039, 0.6431373, 0.40784314, 1)
+sky_curve = 0.06982119
 ground_bottom_color = Color(0.08235294, 0.08235294, 0.08235294, 1)
 ground_horizon_color = Color(0.5411765, 0.41568628, 0.32156864, 1)
 ground_curve = 0.1
+sun_angle_max = 10.0
 
 [sub_resource type="Sky" id="Sky_e5uuo"]
 sky_material = SubResource("ProceduralSkyMaterial_drsw1")
@@ -17,13 +19,15 @@ tonemap_mode = 2
 fog_light_color = Color(0.9098039, 0.6431373, 0.40784314, 1)
 fog_density = 0.002
 fog_aerial_perspective = 0.3
-volumetric_fog_density = 0.008
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.004
 volumetric_fog_albedo = Color(0.65882355, 0.59607846, 0.5254902, 1)
 volumetric_fog_emission = Color(0.22745098, 0.16470589, 0.101960786, 1)
-volumetric_fog_emission_energy = 0.15
-volumetric_fog_gi_inject = 0.5
+volumetric_fog_emission_energy = 0.1
+volumetric_fog_gi_inject = 0.3
 volumetric_fog_anisotropy = 0.4
 volumetric_fog_length = 128.0
+volumetric_fog_sky_affect = 0.2
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_e5uuo"]
 size = Vector2(2000, 2000)
