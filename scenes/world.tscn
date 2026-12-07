@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://4qre0qdq8ear"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_drsw1"]
+sky_top_color = Color(0.105882354, 0.16470589, 0.2901961, 1)
+sky_horizon_color = Color(0.9098039, 0.6431373, 0.40784314, 1)
+ground_bottom_color = Color(0.08235294, 0.08235294, 0.08235294, 1)
+ground_horizon_color = Color(0.5411765, 0.41568628, 0.32156864, 1)
+ground_curve = 0.1
+
+[sub_resource type="Sky" id="Sky_e5uuo"]
+sky_material = SubResource("ProceduralSkyMaterial_drsw1")
+
+[sub_resource type="Environment" id="Environment_3owqy"]
+background_mode = 2
+sky = SubResource("Sky_e5uuo")
+tonemap_mode = 2
+fog_light_color = Color(0.9098039, 0.6431373, 0.40784314, 1)
+fog_density = 0.002
+fog_aerial_perspective = 0.3
+volumetric_fog_density = 0.008
+volumetric_fog_albedo = Color(0.65882355, 0.59607846, 0.5254902, 1)
+volumetric_fog_emission = Color(0.22745098, 0.16470589, 0.101960786, 1)
+volumetric_fog_emission_energy = 0.15
+volumetric_fog_gi_inject = 0.5
+volumetric_fog_anisotropy = 0.4
+volumetric_fog_length = 128.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_e5uuo"]
+size = Vector2(2000, 2000)
+subdivide_width = 1
+subdivide_depth = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e5uuo"]
+albedo_color = Color(0.2901961, 0.22745098, 0.17254902, 1)
+
+[node name="World" type="Node3D" unique_id=261354473]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1283948269]
+environment = SubResource("Environment_3owqy")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1644176891]
+transform = Transform3D(-0.64278764, 0.1982669, -0.7399421, 0, 0.9659258, 0.25881904, 0.76604444, 0.16636568, -0.6208852, 0, 0, 0)
+light_color = Color(1, 0.6901961, 0.4392157, 1)
+light_energy = 1.2
+shadow_enabled = true
+directional_shadow_max_distance = 200.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1858206954]
+mesh = SubResource("PlaneMesh_e5uuo")
+surface_material_override/0 = SubResource("StandardMaterial3D_e5uuo")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1369791564]
+transform = Transform3D(1, 0, 0, 0, 0.99026805, 0.1391731, 0, -0.1391731, 0.99026805, 0, 3, 0)
