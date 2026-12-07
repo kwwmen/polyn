@@ -1,0 +1,19 @@
+# Godot 4 — кэш импорта, регенерируется автоматически
+.godot/
+/android/
+
+# Системный мусор
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Редакторы
+.vscode/
+.idea/
+
+# Сборки и экспорт
+build/
+export/
+*.exe
+*.pck
+*.zip
