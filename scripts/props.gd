@@ -288,28 +288,31 @@ func _build_rock(seed_val: int) -> ArrayMesh:
 
 # --- сосна (ель) ---------------------------------------------------------
 
-func _fir_skirt(st: SurfaceTool, y: float, r: float, h: float, seg: int, twist: float, sv: int) -> void:
+func _fir_tier(st: SurfaceTool, y: float, r: float, h: float, seg: int, twist: float, sv: int) -> void:
 	var rim: Array[Vector3] = []
-	var top: Array[Vector3] = []
+	var neck: Array[Vector3] = []
 
 	for i in seg:
 		var a := TAU * float(i) / float(seg) + twist
 		var h1: float = _hash3(Vector3(float(i) * 1.7, y * 2.3, twist * 5.0), sv)
 		var h2: float = _hash3(Vector3(float(i) + 71.0, y * 3.7, 1.0), sv)
 
-		var rr := r * (0.76 + 0.48 * h1)
-		var yy := y + (h1 - 0.5) * h * 0.55
-		rim.append(Vector3(cos(a) * rr, yy, sin(a) * rr))
+		var rr: float = r * (0.82 + 0.36 * h1)
+		var droop: float = -h * 0.30 * h2
+		rim.append(Vector3(cos(a) * rr, y + droop, sin(a) * rr))
 
-		var rr2 := r * (0.08 + 0.10 * h2)
-		var yy2 := y + h * (0.78 + 0.34 * h2)
-		top.append(Vector3(cos(a) * rr2, yy2, sin(a) * rr2))
+		var rr2: float = rr * (0.16 + 0.12 * h2)
+		neck.append(Vector3(cos(a) * rr2, y + h * (0.55 + 0.20 * h1), sin(a) * rr2))
 
 	for i in seg:
 		var j: int = (i + 1) % seg
-		_tri(st, rim[i], rim[j], top[j])
-		_tri(st, rim[i], top[j], top[i])
+		_tri(st, rim[i], rim[j], neck[j])
+		_tri(st, rim[i], neck[j], neck[i])
 
+	var c := Vector3(0.0, y + h * 0.16, 0.0)
+	for i in seg:
+		var j2: int = (i + 1) % seg
+		_tri(st, rim[j2], rim[i], c)
 
 func _build_pine(sv: int) -> ArrayMesh:
 	var rng := RandomNumberGenerator.new()
@@ -335,7 +338,7 @@ func _build_pine(sv: int) -> ArrayMesh:
 	var y_top := total_h - 0.6
 	var R := rng.randf_range(3.0, 4.2)
 	var layers := 12
-	var seg := 9
+	var seg := 11
 	var twist := rng.randf() * TAU
 
 	for L in layers:
@@ -345,8 +348,8 @@ func _build_pine(sv: int) -> ArrayMesh:
 		var h := (y_top - y_start) / float(layers) * 2.4
 		var tw := twist + f * 0.55
 
-		_fir_skirt(st, y, r, h, seg, tw, sv + L * 17)
-		_fir_skirt(st, y + h * 0.16, r * 0.82, h * 0.92, seg, tw + PI / float(seg), sv + L * 17 + 3)
+		_fir_tier(st, y, r, h, seg, tw, sv + L * 17)
+		_fir_tier(st, y + h * 0.16, r * 0.82, h * 0.92, seg, tw + PI / float(seg), sv + L * 17 + 3)
 
 	st.deindex()
 	st.generate_normals()
@@ -539,8 +542,14 @@ func _mat_bark() -> StandardMaterial3D:
 
 
 func _mat_leaf_pine() -> StandardMaterial3D:
-	return _pixel_mat(_pixel_tex(Color("2c4526"), Color("3a5a30"), Color("1f321b"), 37))
+	return _leaf_mat(_pixel_tex(Color("2c4526"), Color("3a5a30"), Color("1f321b"), 37))
 
 
 func _mat_leaf_broad() -> StandardMaterial3D:
-	return _pixel_mat(_pixel_tex(Color("3d5a28"), Color("4d7033"), Color("2b3f1c"), 53))
+	return _leaf_mat(_pixel_tex(Color("3d5a28"), Color("4d7033"), Color("2b3f1c"), 53))
+
+
+func _leaf_mat(tex: ImageTexture) -> StandardMaterial3D:
+	var m := _pixel_mat(tex)
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	return m
